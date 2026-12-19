@@ -13,7 +13,6 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
 * **Modular Codebase:** Decoupled architecture separating presentation logic, styling tokens, and interactive scripts across dedicated asset directories.
 * **Project filters:** Browse Systems & Networks, Security & AI, or Applications.
 * **Signal animation:** A silent, 12-second Manim loop beside the introduction. It pauses offscreen and starts with a still image when reduced motion or data saving is enabled.
-  See [Render and verify the hero animation](docs/guides/render-motion.md).
 * **Zero Framework Overhead:** Implemented strictly in semantic HTML5, modern CSS3 (Flexbox & Grid), and native ES6+ JavaScript without external runtime dependencies.
 
 ---
@@ -48,15 +47,12 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
 ├── index.html              # Semantic HTML5 entrypoint and structural layout
 ├── README.md               # Project overview, architecture, and documentation
 ├── .gitignore              # Ignored local environment artifacts
-├── tools/                  # Manim hero scene and offline exporter
-├── tests/                  # Media and browser checks
 └── assets/
     ├── signal.mp4          # Silent loop
     ├── signal.webp         # First frame for reduced motion and fallback
     ├── css/
     │   └── main.css        # Design tokens, modal interfaces, and responsive styles
     ├── docs/
-    │   ├── resume.html     # Print to Letter PDF at 100%, headers and footers off
     │   └── resume.pdf      # Downloadable PDF resume
     └── js/
         ├── motion.js       # Hero playback

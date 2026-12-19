@@ -1,2 +1,11 @@
 .venv
 __pycache__/
+
+# Local design notes, authoring files and verification tools
+/.impeccable/
+/.superpowers/
+/PRODUCT.md
+/docs/
+/assets/docs/resume.html
+/tests/
+/tools/
