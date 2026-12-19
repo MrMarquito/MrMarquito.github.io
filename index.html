@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcos A. Cruz Bazan | Systems & Software Engineer</title>
-    <meta name="description" content="Systems and Software Engineer specializing in low-latency networks, zero-trust IAM telemetry, and cross-platform architectures.">
+    <title>Marcos A. Cruz Bazan | Software Engineer · Backend &amp; Security</title>
+    <meta name="description" content="Marcos A. Cruz Bazan builds backend systems and security tools in Miami. Explore TruthScore for login risk analysis and Pacioli for double-entry accounting.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,19 +14,15 @@
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
 
 <!-- Top Status Bar -->
 <div class="top-status-bar">
     <div class="container status-bar-inner">
-        <div class="status-left">
-
-        </div>
+        <div class="status-left"><i class="fas fa-location-dot" aria-hidden="true"></i> Miami, FL</div>
         <div class="status-right">
-            <span class="status-item"><i class="fas fa-location-dot"></i> Miami, FL</span>
-            <span class="status-item"><i class="fas fa-clock"></i> <span id="clock-display">UTC 00:00:00</span></span>
+            <button id="motion-toggle" class="audio-btn" type="button" hidden>Pause background</button>
             <button id="audio-toggle-btn" class="audio-btn" title="Toggle interaction sound effects">
-                <i class="fas fa-volume-xmark"></i> SFX: <span id="audio-status">MUTED</span>
+                <i class="fas fa-volume-xmark" aria-hidden="true"></i> Sound: <span id="audio-status">Off</span>
             </button>
         </div>
     </div>
@@ -39,15 +35,15 @@
             <span class="brand-avatar">MC</span>
             <div class="brand-info">
                 <span class="brand-name">Marcos A. Cruz Bazan</span>
-                <span class="brand-sub">Systems & Software Engineer</span>
+                <span class="brand-sub">Software Engineer</span>
             </div>
         </a>
 
         <div class="nav-links">
             <a href="#projects" class="nav-link">Projects</a>
-            <a href="#skills" class="nav-link">Technical Arsenal</a>
+            <a href="#skills" class="nav-link">Skills</a>
             <a href="mailto:m.cruzbazan02@gmail.com" class="nav-btn nav-btn-primary">
-                <i class="fas fa-paper-plane"></i> Contact
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Email me
             </a>
         </div>
     </div>
@@ -57,16 +53,18 @@
 
     <!-- Hero Section -->
     <section class="hero-section" id="about">
+        <video id="signal" aria-hidden="true" muted loop playsinline preload="none"
+               poster="assets/signal.webp" data-src="assets/signal.mp4" width="840" height="560"></video>
         <h1 class="hero-headline">
-            I build fast, reliable software.
+            I build <span>backend systems</span> and security tools.
         </h1>
         <p class="hero-subline">
-            My work spans networking, security, and full-stack development.
+            I write software that flags suspicious logins and prevents duplicate payments.
         </p>
 
         <div class="hero-cta-group">
             <a href="assets/docs/resume.pdf" target="_blank" class="btn btn-primary">
-                <i class="fas fa-arrow-up-right-from-square"></i> View Resume
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View résumé (PDF)
             </a>
             <a href="https://github.com/MrMarquito" target="_blank" class="btn btn-ghost">
                 <i class="fab fa-github"></i> GitHub
@@ -81,31 +79,28 @@
     <section class="projects-section" id="projects">
         <div class="section-header">
             <div>
-                <h2 class="section-title">Engineered Systems</h2>
-                <p class="section-subtitle">Key software architectures and production applications</p>
+                <h2 class="section-title">Selected projects</h2>
+                <span id="project-count" role="status"></span>
             </div>
 
             <!-- Category Filters -->
-            <div class="filter-group">
+            <div class="filter-group" role="group" aria-label="Filter projects">
                 <button class="filter-chip active" data-filter="all">All Projects</button>
                 <button class="filter-chip" data-filter="systems">Systems & Networks</button>
                 <button class="filter-chip" data-filter="ai">Security & AI</button>
-                <button class="filter-chip" data-filter="apps">Full Stack</button>
+                <button class="filter-chip" data-filter="apps">Applications</button>
             </div>
         </div>
 
         <div class="projects-grid">
 
             <!-- TruthScore -->
-            <div class="project-card" data-category="ai">
+            <div class="project-card featured" data-category="ai">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Zero-Trust IAM</span>
-                        <span class="badge badge-mono">Explainable AI</span>
-                    </div>
                     <h3 class="card-title">TruthScore</h3>
+                    <p class="project-context">J.P. Morgan | FIU Capstone</p>
                     <p class="card-description">
-                        Dynamic, context-aware access-risk evaluation engine. Ingests client-side posture telemetry and evaluates device integrity via Random Forest and Isolation Forest anomaly models to output explainable risk scores (0–100) and enforce automated access adjudication.
+                        I researched how identity and access management (IAM) data could reveal suspicious logins across departments. I co-designed a 0–100 risk score and built the API and Flutter client. The demo uses simulated data to explain how a login differs from a user’s history and department norms.
                     </p>
                 </div>
                 <div class="card-bottom">
@@ -117,9 +112,38 @@
                         <span>Azure SQL</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://mrmarquito.github.io/Capstone-2-TruthScore/" target="_blank" class="btn btn-sm btn-primary">
-                            <i class="fas fa-external-link"></i> Live Demo
+                        <a href="https://mrmarquito.github.io/Capstone-2-TruthScore/" target="_blank" class="btn btn-sm btn-primary" aria-label="Open demo for TruthScore">
+                            <i class="fas fa-external-link"></i> Demo
                         </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card featured" data-category="systems">
+                <div class="card-top">
+                    <h3 class="card-title">Pacioli</h3>
+                    <p class="project-context">Double-entry accounting engine</p>
+                    <p class="card-description">
+                        If a payment request times out, retrying it shouldn’t move money twice. I built Pacioli to recognize retries, reject entries when debits and credits don’t balance, and preserve the original transaction when someone makes a correction.
+                    </p>
+                </div>
+                <div class="card-bottom">
+                    <div class="tech-stack-row"><span>Rust</span><span>PostgreSQL</span><span>Axum</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-sm btn-secondary" href="https://github.com/MrMarquito/Pacioli" target="_blank" aria-label="Source code for Pacioli"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="ai">
+                <div class="card-top">
+                    <h3 class="card-title">EntropyShield</h3>
+                    <p class="card-description">A gateway that checks outgoing requests for sensitive data such as API keys and card numbers. It can mask the sensitive fields or block the request. A separate event stream feeds a live dashboard.</p>
+                </div>
+                <div class="card-bottom">
+                    <div class="tech-stack-row"><span>Python</span><span>FastAPI</span><span>WebSockets</span></div>
+                    <div class="card-actions">
+                        <a class="btn btn-sm btn-secondary" href="https://github.com/MrMarquito/entropyshield" target="_blank" aria-label="Source code for EntropyShield"><i class="fab fa-github"></i> Source</a>
                     </div>
                 </div>
             </div>
@@ -127,13 +151,9 @@
             <!-- Socket FTP Client -->
             <div class="project-card" data-category="systems">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Networking Protocol</span>
-                        <span class="badge badge-mono">RFC 959</span>
-                    </div>
                     <h3 class="card-title">Socket FTP Protocol Client</h3>
                     <p class="card-description">
-                        Low-level implementation of the RFC 959 File Transfer Protocol written directly over raw BSD TCP sockets without high-level networking abstractions. Handles stateful handshakes, passive mode (PASV) bit-shifted port calculation, and binary stream transmission.
+                        I built an FTP client from raw TCP sockets. The interactive demo walks through a download and shows how the client finds the port for file transfers.
                     </p>
                 </div>
                 <div class="card-bottom">
@@ -144,10 +164,10 @@
                         <span>RFC 959</span>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn btn-sm btn-primary" id="open-testbench-btn" aria-haspopup="dialog">
-                            <i class="fas fa-terminal"></i> Interactive Demo
+                        <button type="button" class="btn btn-sm btn-primary" id="open-testbench-btn" aria-haspopup="dialog" aria-label="Demo for Socket FTP Protocol Client">
+                            <i class="fas fa-terminal" aria-hidden="true"></i> Demo
                         </button>
-                        <a href="https://github.com/MrMarquito/CNT-Project-1" target="_blank" class="btn btn-sm btn-secondary">
+                        <a href="https://github.com/MrMarquito/CNT-Project-1" target="_blank" class="btn btn-sm btn-secondary" aria-label="Source code for Socket FTP Protocol Client">
                             <i class="fab fa-github"></i> Source
                         </a>
                     </div>
@@ -157,13 +177,9 @@
             <!-- StockFW -->
             <div class="project-card" data-category="apps">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Warehouse Platform</span>
-                        <span class="badge badge-mono">Anomaly Detection</span>
-                    </div>
                     <h3 class="card-title">StockFW</h3>
                     <p class="card-description">
-                        Full-stack warehouse operating system that logs bin-to-bin stock transfers atomically, auto-drafts purchase orders using Economic Order Quantity (EOQ), and runs an Isolation Forest model over movement logs to flag shrinkage and suspicious off-hours activity.
+                        StockFW records stock transfers, drafts purchase orders and flags unusual inventory movements for review, including transfers outside normal hours.
                     </p>
                 </div>
                 <div class="card-bottom">
@@ -175,10 +191,10 @@
                         <span>Docker</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://mrmarquito.github.io/StockFw/" target="_blank" class="btn btn-sm btn-primary">
-                            <i class="fas fa-external-link"></i> Live Demo
+                        <a href="https://mrmarquito.github.io/StockFw/" target="_blank" class="btn btn-sm btn-primary" aria-label="Open demo for StockFW">
+                            <i class="fas fa-external-link"></i> Demo
                         </a>
-                        <a href="https://github.com/MrMarquito/StockFw" target="_blank" class="btn btn-sm btn-secondary">
+                        <a href="https://github.com/MrMarquito/StockFw" target="_blank" class="btn btn-sm btn-secondary" aria-label="Source code for StockFW">
                             <i class="fab fa-github"></i> Source
                         </a>
                     </div>
@@ -188,13 +204,9 @@
             <!-- SchemaFlow Studio -->
             <div class="project-card" data-category="apps">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Developer Tool</span>
-                        <span class="badge badge-mono">DDL Generator</span>
-                    </div>
                     <h3 class="card-title">SchemaFlow Studio</h3>
                     <p class="card-description">
-                        Interactive Entity-Relationship modeling studio engineered with Flutter Web. Provides an interactive canvas graph to map database topologies, foreign-key relationships, and instantly compile models into production-ready ANSI SQL DDL scripts.
+                        Draw tables and foreign keys on a canvas, then export the database schema as SQL.
                     </p>
                 </div>
                 <div class="card-bottom">
@@ -205,39 +217,28 @@
                         <span>Graph Modeling</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://mrmarquito.github.io/SchemaFlow/" target="_blank" class="btn btn-sm btn-primary">
-                            <i class="fas fa-external-link"></i> Live Demo
+                        <a href="https://mrmarquito.github.io/SchemaFlow/" target="_blank" class="btn btn-sm btn-primary" aria-label="Open demo for SchemaFlow Studio">
+                            <i class="fas fa-external-link"></i> Demo
                         </a>
-                        <a href="https://github.com/MrMarquito/SchemaFlow" target="_blank" class="btn btn-sm btn-secondary">
+                        <a href="https://github.com/MrMarquito/SchemaFlow" target="_blank" class="btn btn-sm btn-secondary" aria-label="Source code for SchemaFlow Studio">
                             <i class="fab fa-github"></i> Source
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Pacioli Ledger Engine -->
-            <div class="project-card" data-category="systems">
+            <div class="project-card" data-category="apps">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Financial Ledger Engine</span>
-                        <span class="badge badge-mono">Cryptographic Audit</span>
-                    </div>
-                    <h3 class="card-title">Pacioli Ledger Engine</h3>
+                    <h3 class="card-title">Degree Bottleneck</h3>
                     <p class="card-description">
-                        High-integrity double-entry accounting engine built in Rust and PostgreSQL. Enforces balanced postings, deadlock-free deterministic row locking, payload-hashed idempotency, and a SHA-256 hash-chained audit trail with a transactional outbox.
+                        An open-source planner for FIU’s Computer Science track from Fall 2026 onward. Check prerequisites and see which classes unlock the most options next semester.
                     </p>
                 </div>
                 <div class="card-bottom">
-                    <div class="tech-stack-row">
-                        <span>Rust</span>
-                        <span>PostgreSQL</span>
-                        <span>Axum</span>
-                        <span>SHA-256 Audit Chain</span>
-                    </div>
+                    <div class="tech-stack-row"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
                     <div class="card-actions">
-                        <a href="https://github.com/MrMarquito/pacioli" target="_blank" class="btn btn-sm btn-secondary">
-                            <i class="fab fa-github"></i> Source
-                        </a>
+                        <a class="btn btn-sm btn-primary" href="https://mrmarquito.github.io/degree-bottleneck/" target="_blank" aria-label="Open planner for Degree Bottleneck">Planner</a>
+                        <a class="btn btn-sm btn-secondary" href="https://github.com/MrMarquito/degree-bottleneck" target="_blank" aria-label="Source code for Degree Bottleneck"><i class="fab fa-github"></i> Source</a>
                     </div>
                 </div>
             </div>
@@ -245,13 +246,9 @@
             <!-- Culinary Engine -->
             <div class="project-card" data-category="apps">
                 <div class="card-top">
-                    <div class="card-badges">
-                        <span class="badge badge-accent">Mobile Client</span>
-                        <span class="badge badge-mono">Offline First</span>
-                    </div>
                     <h3 class="card-title">Culinary Engine</h3>
                     <p class="card-description">
-                        Cross-platform discovery client featuring infinite scroll pagination, typo-tolerant heuristic queries, and multi-parameter dietary filtering. Implements local caching via shared_preferences for uninterrupted offline operation.
+                        A recipe app with typo-tolerant search and dietary filters. It saves results locally so you can revisit recipes offline.
                     </p>
                 </div>
                 <div class="card-bottom">
@@ -262,7 +259,7 @@
                         <span>Client Cache</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://github.com/MrMarquito/recipe-app" target="_blank" class="btn btn-sm btn-secondary">
+                        <a href="https://github.com/MrMarquito/recipe-app" target="_blank" class="btn btn-sm btn-secondary" aria-label="Source code for Culinary Engine">
                             <i class="fab fa-github"></i> Source
                         </a>
                     </div>
@@ -276,15 +273,16 @@
     <section class="skills-section" id="skills">
         <div class="section-header">
             <div>
-                <h2 class="section-title">Technical Arsenal</h2>
-                <p class="section-subtitle">Technologies, frameworks, and verified competencies</p>
+                <h2 class="section-title">Technical skills</h2>
             </div>
         </div>
 
         <div class="skills-grid">
             <div class="skill-category-card">
-                <h4 class="category-heading"><i class="fas fa-code"></i> Languages</h4>
+                <h3 class="category-heading"><i class="fas fa-code"></i> Languages</h3>
                 <ul class="skills-list">
+                    <li><i class="fab fa-rust"></i> Rust</li>
+                    <li><i class="fab fa-js"></i> TypeScript / JavaScript</li>
                     <li><i class="fab fa-apple"></i> Swift (Apple Certified)</li>
                     <li><i class="fab fa-python"></i> Python (AsyncIO, Sockets)</li>
                     <li><i class="fas fa-microchip"></i> C++ / C</li>
@@ -294,7 +292,7 @@
             </div>
 
             <div class="skill-category-card">
-                <h4 class="category-heading"><i class="fas fa-shield-halved"></i> Systems & Security</h4>
+                <h3 class="category-heading"><i class="fas fa-shield-halved"></i> Systems & Security</h3>
                 <ul class="skills-list">
                     <li><i class="fas fa-network-wired"></i> Raw Socket Programming (TCP/IP)</li>
                     <li><i class="fas fa-lock"></i> Zero-Trust IAM & Anomaly Detection</li>
@@ -305,7 +303,7 @@
             </div>
 
             <div class="skill-category-card">
-                <h4 class="category-heading"><i class="fas fa-layer-group"></i> Frameworks & Platforms</h4>
+                <h3 class="category-heading"><i class="fas fa-layer-group"></i> Frameworks & Platforms</h3>
                 <ul class="skills-list">
                     <li><i class="devicon-flutter-plain"></i> Flutter & Dart (Cross-Platform)</li>
                     <li><i class="fas fa-bolt"></i> FastAPI (Python REST)</li>
@@ -330,7 +328,7 @@
     </div>
 
     <p class="modal-intro" id="ftp-demo-intro">
-        FTP uses one connection to ask for a file and another to send it. Try a sample transfer. No server is contacted and nothing is saved to your device.
+        FTP uses one connection for commands and another for file data. This simulation runs in your browser without contacting a server or saving a file.
     </p>
 
     <ol class="ftp-steps">
@@ -339,16 +337,16 @@
             <span>Open the connection used to send commands.</span>
         </li>
         <li>
-            <label for="ftp-file">Choose a sample file</label>
+            <label for="ftp-file">Sample file</label>
             <select id="ftp-file" disabled>
-                <option value="">Pick a file…</option>
+                <option value="">Choose a file…</option>
                 <option value="notes.txt">notes.txt</option>
                 <option value="photo.jpg">photo.jpg</option>
             </select>
         </li>
         <li>
-            <button type="button" id="ftp-download" class="btn btn-sm btn-primary" disabled>Download</button>
-            <span>Receive the file over a separate connection.</span>
+            <button type="button" id="ftp-download" class="btn btn-sm btn-primary" disabled>Simulate download</button>
+            <span>The client opens a separate data connection to receive the file.</span>
         </li>
     </ol>
 
@@ -356,21 +354,21 @@
     <button type="button" id="ftp-restart" class="btn btn-sm btn-ghost" hidden>Restart</button>
 
     <details class="ftp-details" id="ftp-details">
-        <summary>Protocol details</summary>
-        <p>The command connection usually starts on port 21. Before asking for a file, the client sends <code>PASV</code> to find out where to open the separate file connection.</p>
-        <p>Example: the server replies <code>227 Entering Passive Mode (198,51,100,24,195,80)</code>. The client combines the last two numbers to get the file connection’s port: <code>195 × 256 + 80 = 50000</code>.</p>
-        <p>The client opens that connection and sends <code>RETR notes.txt</code> on the command connection. The server sends the file over the new connection and then closes it.</p>
+        <summary>How the FTP client finds the data port</summary>
+        <p>The client usually connects to port 21 for commands. In passive mode, it sends <code>PASV</code> to ask which port to use for data.</p>
+        <p>For example, the server replies <code>227 Entering Passive Mode (198,51,100,24,195,80)</code>. The client uses the last two numbers to calculate the data port: <code>195 × 256 + 80 = 50000</code>.</p>
+        <p>To get <code>notes.txt</code>, the client opens a data connection on port 50000 and sends <code>RETR notes.txt</code> over the command connection. The server sends the file over the data connection, then closes that connection.</p>
     </details>
 </dialog>
 
 <footer class="site-footer">
     <div class="container footer-content">
-        <div class="footer-center" style="text-align: center; width: 100%;">
-            <strong>MACB</strong> &mdash; Systems & Software Engineer
-        </div>
+        <strong>Marcos A. Cruz Bazan</strong>
+        <a href="mailto:m.cruzbazan02@gmail.com">m.cruzbazan02@gmail.com</a>
     </div>
 </footer>
 
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

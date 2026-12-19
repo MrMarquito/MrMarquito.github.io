@@ -10,6 +10,7 @@ class SubtleAudioEngine {
     init() {
         if (!this.ctx) {
             const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
             this.ctx = new AudioContext();
         }
         if (this.ctx.state === 'suspended') {
@@ -19,6 +20,7 @@ class SubtleAudioEngine {
 
     toggle() {
         this.init();
+        if (!this.ctx) return false;
         this.enabled = !this.enabled;
         return this.enabled;
     }
@@ -53,7 +55,7 @@ if (audioBtn) {
     audioBtn.addEventListener('click', () => {
         const isActive = audio.toggle();
         audioBtn.classList.toggle('active', isActive);
-        audioStatus.innerText = isActive ? 'ACTIVE' : 'MUTED';
+        audioStatus.innerText = isActive ? 'On' : 'Off';
         if (isActive) audio.playClick();
     });
 }
@@ -61,66 +63,6 @@ if (audioBtn) {
 document.querySelectorAll('button, .btn, .filter-chip').forEach(el => {
     el.addEventListener('click', () => audio.playClick());
 });
-
-/* ==========================================================================
-   2. Subtle Ambient Canvas Particles
-   ========================================================================== */
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-let width, height, nodes;
-
-function initCanvas() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    nodes = [];
-    const count = Math.min(Math.floor(width / 28), 45);
-
-    for (let i = 0; i < count; i++) {
-        nodes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            radius: Math.random() * 1.5 + 1
-        });
-    }
-}
-
-function renderCanvas() {
-    requestAnimationFrame(renderCanvas);
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
-    for (let i = 0; i < nodes.length; i++) {
-        let n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-            let n2 = nodes[j];
-            let dist = Math.hypot(n.x - n2.x, n.y - n2.y);
-            if (dist < 110) {
-                ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 110)})`;
-                ctx.lineWidth = 0.5;
-                ctx.beginPath();
-                ctx.moveTo(n.x, n.y);
-                ctx.lineTo(n2.x, n2.y);
-                ctx.stroke();
-            }
-        }
-    }
-}
-
-window.addEventListener('resize', initCanvas);
-initCanvas();
-renderCanvas();
 
 /* ==========================================================================
    3. Guided FTP Download Demo
@@ -161,18 +103,22 @@ if (openBtn && modal) {
             e.clientY < bounds.top || e.clientY > bounds.bottom) modal.close();
     });
 
+    const connectedMessage = 'Command connection open. Choose a sample file.';
     connect.addEventListener('click', () => {
         file.disabled = false;
         restart.hidden = false;
-        status.textContent = 'Connected. The command connection is open. Choose a file to ask the server for it.';
+        status.textContent = connectedMessage;
         file.focus();
         connect.disabled = true;
     });
     file.addEventListener('change', () => {
         download.disabled = !file.value;
+        status.textContent = file.value
+            ? `Ready to simulate downloading ${file.value}.`
+            : connectedMessage;
     });
     download.addEventListener('click', () => {
-        status.textContent = `Simulated download complete: ${file.value} came through a separate file connection. That connection closed, while the command connection stayed open.`;
+        status.textContent = `Simulated download complete: ${file.value}. The data connection closed. The command connection stayed open.`;
         restart.focus();
         file.disabled = true;
         download.disabled = true;
@@ -191,30 +137,20 @@ const filterChips = document.querySelectorAll('.filter-chip');
 const projectCards = document.querySelectorAll('.project-card');
 
 filterChips.forEach(chip => {
+    chip.setAttribute('aria-pressed', String(chip.classList.contains('active')));
     chip.addEventListener('click', () => {
-        filterChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
+        filterChips.forEach(c => {
+            c.classList.toggle('active', c === chip);
+            c.setAttribute('aria-pressed', String(c === chip));
+        });
         const filter = chip.dataset.filter;
 
+        let count = 0;
         projectCards.forEach(card => {
-            if (filter === 'all' || card.dataset.category === filter) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
+            card.hidden = filter !== 'all' && card.dataset.category !== filter;
+            if (!card.hidden) count++;
         });
+        document.getElementById('project-count').textContent =
+            `${chip.textContent}: ${count} ${count === 1 ? 'project' : 'projects'} shown`;
     });
 });
-
-/* ==========================================================================
-   5. Live UTC Clock
-   ========================================================================== */
-function updateClock() {
-    const clockEl = document.getElementById('clock-display');
-    if (clockEl) {
-        const utc = new Date().toISOString().substring(11, 19);
-        clockEl.innerText = `UTC ${utc}`;
-    }
-}
-setInterval(updateClock, 1000);
-updateClock();

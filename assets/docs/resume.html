@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcos A. Cruz Bazan | Software Engineer</title>
+<style>
+  @page { size: letter; margin: 38pt 56pt; }
+  body { max-width: 500pt; margin: auto; color: black; background: white; font: 10pt/1.2 "Times New Roman", Times, serif; }
+  h1, h2, h3, p, ul { margin: 0; }
+  header { text-align: center; }
+  h1 { font-size: 20pt; }
+  header p { font-size: 9.5pt; }
+  a { color: inherit; text-decoration: none; }
+  h2 { border-bottom: .75pt solid black; font-size: 11pt; text-transform: uppercase; margin: 7pt 0 4pt; }
+  h3 { font-size: 10pt; margin: 5pt 0 1pt; }
+  h3 span:not(.date) { font-weight: normal; }
+  .date { float: right; }
+  ul { padding-left: 14pt; }
+  li { margin-top: 1pt; }
+  li::marker { font-size: 8pt; }
+  @media screen { body { padding: 4vw; } }
+  @media screen and (max-width: 600px) { .date { float: none; display: block; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Marcos A. Cruz Bazan</h1>
+  <p>Miami, FL | <a href="mailto:m.cruzbazan02@gmail.com">m.cruzbazan02@gmail.com</a> |
+    <a href="https://github.com/MrMarquito">github.com/MrMarquito</a> |
+    <a href="https://www.linkedin.com/in/marcos-antonio-cruz-bazan">LinkedIn</a> |
+    <a href="https://mrmarquito.github.io/">mrmarquito.github.io</a></p>
+</header>
+<h2>Experience</h2>
+<h3><span class="date">October 2024 – December 2026</span>Florida International University <span>| Miami, FL</span></h3>
+<p><em>Student Office Associate · Scanning Operations, College of Business Graduate Enrollment</em></p>
+<ul>
+  <li>Processed Salesforce requests from recruiters, matched test scores to graduate applications and updated student records when applicants changed enrollment terms.</li>
+  <li>Investigated discrepancies in application records with technical operations staff, recruiters and academic administrators while following student privacy requirements.</li>
+  <li>Tracked application status and reported enrollment metrics for graduate programs.</li>
+</ul>
+<h3><span class="date">September 2022 – October 2023</span>BJ’s Wholesale Club <span>| Miami, FL</span></h3>
+<ul>
+  <li>Performed routine server maintenance, assisted employees with day-to-day IT issues and troubleshot hardware and software problems.</li>
+</ul>
+<h3><span class="date">April 2022 – July 2022</span>Walmart <span>| Miami, FL</span></h3>
+<ul>
+  <li>Provided day-to-day IT support, helping employees troubleshoot common hardware and software issues.</li>
+</ul>
+<h2>Engineering projects</h2>
+<h3><a href="https://mrmarquito.github.io/Capstone-2-TruthScore/">TruthScore</a> · J.P. Morgan <span>| Python, TypeScript, FastAPI, Azure SQL, Flutter</span></h3>
+<ul>
+  <li>Researched how identity and access management (IAM) data could reveal suspicious logins across departments, including requests that a user’s assigned permissions would ordinarily allow.</li>
+  <li>Co-designed a 0–100 risk score that compares device trust, location and login time with the user’s history and patterns among peers in the same department.</li>
+  <li>Built the API, database and Flutter client. Integrated Random Forest and Isolation Forest models and gave analysts plain-language reasons for each decision: allow, require MFA, review or block.</li>
+</ul>
+<h3><a href="https://github.com/MrMarquito/Pacioli">Pacioli</a> · Double-entry accounting engine <span>| Rust, PostgreSQL, Axum</span></h3>
+<ul>
+  <li>Built a double-entry ledger that checks debits against credits in both Rust and PostgreSQL. Used fixed-point arithmetic to avoid floating-point rounding errors.</li>
+  <li>Prevented duplicate transfers on retries with idempotency keys and request hashes. Enforced an append-only journal so corrections preserve the original transaction.</li>
+</ul>
+<h3><a href="https://github.com/MrMarquito/entropyshield">EntropyShield</a> · Data loss prevention gateway <span>| Python, FastAPI, WebSockets</span></h3>
+<ul>
+  <li>Built a gateway that inspects outgoing requests for API keys, Social Security numbers and payment card data, then allows, masks or blocks the payload.</li>
+  <li>Separated dashboard updates from request processing with a queue and WebSocket stream so slow monitoring clients don’t hold up traffic.</li>
+</ul>
+<h3><a href="https://github.com/MrMarquito/StockFw">StockFW</a> · Inventory management <span>| FastAPI, PostgreSQL, Flutter, Docker</span></h3>
+<ul>
+  <li>Built a transactional stock ledger in PostgreSQL and used Isolation Forest to flag unusual inventory movements for review. Scheduled database backups and set up CI/CD with GitHub Actions.</li>
+</ul>
+<h2>Education</h2>
+<h3><span class="date">December 2026</span>Florida International University <span>| B.S. in Computer Science</span></h3>
+<p>Member, INIT FIU</p>
+<h3><span class="date">August 2024</span>Miami Dade College <span>| A.A. in Computer Science</span></h3>
+<p>Presidential Scholars Scholarship recipient · Phi Theta Kappa Honor Society</p>
+<h2>Technical skills &amp; certification</h2>
+<p><strong>Languages:</strong> Python, Rust, TypeScript, JavaScript, SQL, Dart, Swift, Java, C++, C</p>
+<p><strong>Backend &amp; data:</strong> FastAPI, Node.js, Hono, PostgreSQL, Azure SQL, scikit-learn, Docker, Linux, OpenTelemetry</p>
+<p><strong>Security &amp; networking:</strong> IAM, OAuth 2.0, JWT, anomaly detection, TCP/IP, socket programming</p>
+<p><strong>Certification:</strong> App Development with Swift, Apple · May 2024</p>
+</body>
+</html>
