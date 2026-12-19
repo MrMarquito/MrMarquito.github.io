@@ -12,9 +12,8 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
 * **Interactive FTP Demo:** A browser-only walkthrough of connecting to a sample server, choosing a file, and simulating a download. Optional protocol details explain `PASV` and how the client finds the file transfer port.
 * **Modular Codebase:** Decoupled architecture separating presentation logic, styling tokens, and interactive scripts across dedicated asset directories.
 * **Project filters:** Browse Systems & Networks, Security & AI, or Applications.
-* **Signal animation:** A silent, 12-second Manim loop beside the introduction. It pauses offscreen and starts with a still image when reduced motion or data saving is enabled. Visitors can also pause or play it manually.
+* **Signal animation:** A silent, 12-second Manim loop beside the introduction. It pauses offscreen and starts with a still image when reduced motion or data saving is enabled.
   See [Render and verify the hero animation](docs/guides/render-motion.md).
-* **Subtle Audio Synthesis:** Optional Web Audio API engine providing synthesized 30ms high-frequency feedback on user interaction.
 * **Zero Framework Overhead:** Implemented strictly in semantic HTML5, modern CSS3 (Flexbox & Grid), and native ES6+ JavaScript without external runtime dependencies.
 
 ---
@@ -61,5 +60,5 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
     │   └── resume.pdf      # Downloadable PDF resume
     └── js/
         ├── motion.js       # Hero playback
-        └── app.js          # Audio, filters and FTP demo
+        └── app.js          # Filters and FTP demo
 ```

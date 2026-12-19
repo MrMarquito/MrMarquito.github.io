@@ -34,7 +34,7 @@ node --check assets/js/motion.js
 git diff --check
 ```
 
-Open [the portfolio](../../index.html) in Chrome. Tab to the background control and press Enter to pause or resume. Confirm the hero still and project links remain visible with JavaScript off. With the Network panel open, reload under reduced motion: no MP4 should load until Play. Check focus, clipping at 200% zoom, text contrast (at least 4.5:1) during the brightest frames, and pause on tab switch. Repeat on Safari before claiming Safari support.
+Open [the portfolio](../../index.html) in Chrome. Confirm the hero still and project links remain visible with JavaScript off. With the Network panel open, reload under reduced motion: no MP4 should load. Check focus, clipping at 200% zoom, text contrast (at least 4.5:1) during the brightest frames, and pause on tab switch. Repeat on Safari before claiming Safari support.
 
 ## Troubleshooting and rollback
 

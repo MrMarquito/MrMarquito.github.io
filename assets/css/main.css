@@ -60,33 +60,8 @@ button, select, summary, a { min-height: 44px; }
 
 .status-bar-inner {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.status-left, .status-right {
-    display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.audio-btn {
-    background: transparent;
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    min-height: 44px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.audio-btn:hover, .audio-btn.active {
-    background: var(--accent-blue-dim);
-    color: var(--accent-blue);
-    border-color: var(--accent-blue);
 }
 
 /* Navbar */
@@ -609,7 +584,7 @@ html:has(.ftp-dialog[open]) { overflow: hidden; }
 
 .footer-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
 }
@@ -652,9 +627,6 @@ html:has(.ftp-dialog[open]) { overflow: hidden; }
     .hero-cta-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-cta-group .btn { justify-content: center; }
     .hero-cta-group .btn-primary { grid-column: 1 / -1; }
-    .status-bar-inner { flex-wrap: wrap; gap: 4px; }
-    .status-right { gap: 4px; margin-left: auto; }
-    .audio-btn { padding-inline: 5px; font-family: var(--font-sans); }
 }
 @media (max-width: 420px) {
     .brand-name { font-size: .86rem; }

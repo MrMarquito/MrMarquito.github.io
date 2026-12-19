@@ -1,71 +1,5 @@
 /* ==========================================================================
-   1. Subtle Interaction Audio Engine (Optional & Muted by Default)
-   ========================================================================== */
-class SubtleAudioEngine {
-    constructor() {
-        this.ctx = null;
-        this.enabled = false;
-    }
-
-    init() {
-        if (!this.ctx) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContext) return;
-            this.ctx = new AudioContext();
-        }
-        if (this.ctx.state === 'suspended') {
-            this.ctx.resume();
-        }
-    }
-
-    toggle() {
-        this.init();
-        if (!this.ctx) return false;
-        this.enabled = !this.enabled;
-        return this.enabled;
-    }
-
-    playClick() {
-        if (!this.enabled || !this.ctx) return;
-        try {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(1200, this.ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.03);
-
-            gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.03);
-
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-
-            osc.start();
-            osc.stop(this.ctx.currentTime + 0.03);
-        } catch (e) {}
-    }
-}
-
-const audio = new SubtleAudioEngine();
-const audioBtn = document.getElementById('audio-toggle-btn');
-const audioStatus = document.getElementById('audio-status');
-
-if (audioBtn) {
-    audioBtn.addEventListener('click', () => {
-        const isActive = audio.toggle();
-        audioBtn.classList.toggle('active', isActive);
-        audioStatus.innerText = isActive ? 'On' : 'Off';
-        if (isActive) audio.playClick();
-    });
-}
-
-document.querySelectorAll('button, .btn, .filter-chip').forEach(el => {
-    el.addEventListener('click', () => audio.playClick());
-});
-
-/* ==========================================================================
-   3. Guided FTP Download Demo
+   Guided FTP Download Demo
    ========================================================================== */
 const modal = document.getElementById('testbench-modal');
 const openBtn = document.getElementById('open-testbench-btn');
@@ -131,7 +65,7 @@ if (openBtn && modal) {
 }
 
 /* ==========================================================================
-   4. Category Filter Switchboard
+   Category Filter Switchboard
    ========================================================================== */
 const filterChips = document.querySelectorAll('.filter-chip');
 const projectCards = document.querySelectorAll('.project-card');

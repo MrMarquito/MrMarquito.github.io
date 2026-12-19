@@ -34,7 +34,11 @@ class MotionTests(unittest.TestCase):
         self.page.route("http**://**", lambda route: route.abort())
         self.page.goto(PAGE)
         self.hero = self.page.locator("#signal")
-        self.toggle = self.page.locator("#motion-toggle")
+
+    def test_no_top_controls(self):
+        self.assertEqual(self.page.locator(".top-status-bar button").count(), 0)
+        expect(self.page.locator(".top-status-bar")).to_have_text("Miami, FL")
+        expect(self.hero).to_have_js_property("muted", True)
 
     def test_only_hero_has_motion(self):
         self.assertEqual(self.page.locator("video").count(), 1)
@@ -56,26 +60,23 @@ class MotionTests(unittest.TestCase):
         self.page.evaluate("window.scrollTo({top: 0, behavior:'instant'})")
         self.playing()
 
-    def test_background_preference(self):
+    def test_background_tab(self):
         self.playing()
-        self.toggle.click()
-        expect(self.hero).to_have_js_property("paused", True)
         # Headless Chrome keeps background tabs visible. Only simulate the visibility input.
         self.page.evaluate("""() => {
             Object.defineProperty(document, 'hidden', {value: true, configurable: true});
             document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        expect(self.hero).to_have_js_property("paused", True)
+        self.page.evaluate("""() => {
             delete document.hidden;
             document.dispatchEvent(new Event('visibilitychange'));
         }""")
-        expect(self.toggle).to_have_text("Play background")
-        expect(self.hero).to_have_js_property("paused", True)
-        self.toggle.click()
         self.playing()
 
     def test_reduced_motion(self):
         self.playing()
         self.page.emulate_media(reduced_motion="reduce")
-        expect(self.toggle).to_have_text("Play background")
         expect(self.hero).to_have_js_property("paused", True)
         self.page.emulate_media(reduced_motion="no-preference")
         self.playing()
@@ -114,11 +115,7 @@ class MotionTests(unittest.TestCase):
                 self.check_projects(page)
                 self.assertEqual(errors, [])
                 self.assertEqual([url for url in requests if url.endswith(".mp4")], [])
-                if mode in ("reduced", "save-data"):
-                    page.get_by_role("button", name="Play background").click()
-                    expect(page.locator("#signal")).to_have_js_property("paused", False)
-                else:
-                    expect(page.locator("#motion-toggle")).to_be_hidden()
+                expect(page.locator("#signal")).to_have_js_property("paused", True)
                 if mode != "no-js":
                     page.locator('[data-filter="ai"]').click()
                     expect(page.locator(".project-card:visible")).to_have_count(2)
@@ -138,8 +135,8 @@ class MotionTests(unittest.TestCase):
                 page.set_viewport_size({"width": width, "height": 450 if width == 640 else 900})
                 page.reload()
                 page.keyboard.press("Tab")
-                expect(self.toggle).to_be_focused()
-                expect(self.toggle).to_have_css("outline-style", "solid")
+                expect(page.locator(".brand")).to_be_focused()
+                expect(page.locator(".brand")).to_have_css("outline-style", "solid")
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                 self.check_heights("button:visible, summary:visible, a:visible")
 
@@ -154,10 +151,6 @@ class MotionTests(unittest.TestCase):
             expect(page.locator(".project-card:visible")).to_have_count(count)
             if category != "all":
                 expect(page.locator(f'[data-category="{category}"]:visible')).to_have_count(count)
-        audio = page.locator("#audio-toggle-btn")
-        for state in ("On", "Off"):
-            audio.press("Enter")
-            expect(page.locator("#audio-status")).to_have_text(state)
         opener = page.locator("#open-testbench-btn")
         opener.press("Enter")
         connect = page.locator("#ftp-connect")
