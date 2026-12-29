@@ -70,6 +70,101 @@ if (navToggle && primaryNav) {
     });
 }
 
+/* Contact dialog: load the recipient from the public résumé at send time */
+const contactModal = document.getElementById('contact-modal');
+const contactOpen = document.getElementById('open-contact-btn');
+if (contactModal && contactOpen) {
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+    const contactName = document.getElementById('contact-name');
+    const contactDate = document.getElementById('contact-date');
+    let recipient = '';
+    let recipientRequest = null;
+
+    function todayValue() {
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${now.getFullYear()}-${month}-${day}`;
+    }
+
+    async function getRecipient() {
+        if (recipient) return recipient;
+        if (!recipientRequest) {
+            recipientRequest = fetch('assets/docs/resume.pdf', { cache: 'force-cache' })
+                .then(response => {
+                    if (!response.ok) throw new Error('Résumé unavailable');
+                    return response.arrayBuffer();
+                })
+                .then(buffer => {
+                    const raw = new TextDecoder('latin1').decode(buffer);
+                    const match = raw.match(/mailto:([^)\s]+)/i);
+                    if (!match) throw new Error('Contact address unavailable');
+                    recipient = decodeURIComponent(match[1]);
+                    return recipient;
+                })
+                .catch(error => {
+                    recipientRequest = null;
+                    throw error;
+                });
+        }
+        return recipientRequest;
+    }
+
+    function resetContact() {
+        contactForm.reset();
+        contactStatus.textContent = '';
+        contactDate.value = todayValue();
+    }
+
+    contactOpen.addEventListener('click', () => {
+        resetContact();
+        contactModal.showModal();
+        contactName.focus();
+    });
+    document.getElementById('close-contact-btn').addEventListener('click', () => contactModal.close());
+    document.getElementById('cancel-contact-btn').addEventListener('click', () => contactModal.close());
+    contactModal.addEventListener('click', event => {
+        if (event.target !== contactModal) return;
+        const bounds = contactModal.getBoundingClientRect();
+        if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
+        ) {
+            contactModal.close();
+        }
+    });
+    contactModal.addEventListener('close', () => contactOpen.focus());
+
+    contactForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+        const data = new FormData(contactForm);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const date = String(data.get('date') || '').trim();
+        const subject = String(data.get('subject') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        contactStatus.textContent = 'Preparing your email…';
+        try {
+            const to = await getRecipient();
+            const body = `From: ${name} (${email})\nDate: ${date}\n\n${message}`;
+            const draft = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const link = document.createElement('a');
+            link.href = draft;
+            link.hidden = true;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            contactStatus.textContent = 'Opening your email app with the message ready to send.';
+        } catch {
+            contactStatus.textContent = 'Could not load the contact address. Please try again.';
+        }
+    });
+}
+
 /* Guided FTP download demo */
 const modal = document.getElementById('testbench-modal');
 const openBtn = document.getElementById('open-testbench-btn');

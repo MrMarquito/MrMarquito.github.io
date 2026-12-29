@@ -11,7 +11,8 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
 - **Neon Orbit theme:** Dark navy surfaces, violet-to-cyan accents, rounded panels, and a responsive two-column hero. A light theme is available through the header toggle.
 - **Self-hosted assets:** Space Grotesk and JetBrains Mono load from `assets/fonts/`; no third-party runtime resources are required.
 - **Canvas globe:** A lightweight 2D canvas renders the dotted sphere, orbit rings, and star field. It pauses offscreen and uses a static frame for reduced motion or data saving.
-- **Project index:** Eight projects with links, tech stacks, filters, and an interactive FTP demo. Featured cards link directly to Pacioli, EntropyShield, and StockFW.
+- **Project index:** Eight projects with links, tech stacks, filters, and an interactive FTP demo.
+- **Contact dialog:** Collects sender details and opens the visitor's email app. The recipient is loaded from the public résumé at send time instead of being embedded in the site source.
 - **Static site:** GitHub Pages serves semantic HTML, one stylesheet, and two vanilla JavaScript files without a build step or backend.
 
 ---

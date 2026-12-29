@@ -322,7 +322,7 @@
     }
 
     /* Pointer spotlight on cards */
-    const spotlightCards = document.querySelectorAll('.featured-card, .project-card');
+    const spotlightCards = document.querySelectorAll('.project-card');
     spotlightCards.forEach(card => {
         card.addEventListener('pointermove', event => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

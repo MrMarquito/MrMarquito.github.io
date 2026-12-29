@@ -366,7 +366,7 @@ button { cursor: pointer; }
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: center;
   gap: 8px;
-  min-height: clamp(392px, 30vw, 430px);
+  min-height: clamp(370px, 27vw, 400px);
 }
 
 .hero-copy {
@@ -491,7 +491,7 @@ button { cursor: pointer; }
 .hero-visual {
   position: relative;
   align-self: stretch;
-  min-height: 420px;
+  min-height: 0;
   pointer-events: none;
 }
 
@@ -889,7 +889,8 @@ button { cursor: pointer; }
   background: linear-gradient(to bottom, transparent, rgba(178, 195, 232, 0.28));
 }
 
-:root[data-theme="light"] .ftp-dialog { background: var(--panel); }
+:root[data-theme="light"] .ftp-dialog,
+:root[data-theme="light"] .contact-dialog { background: var(--panel); }
 :root[data-theme="light"] .ftp-steps { background: rgba(235, 241, 252, 0.78); }
 :root[data-theme="light"] .btn-primary {
   border-color: transparent;
@@ -903,11 +904,13 @@ button { cursor: pointer; }
 }
 :root[data-theme="light"] .tech-stack li:hover { color: var(--text); }
 
-/* FTP dialog */
-html:has(.ftp-dialog[open]) { overflow: hidden; }
-.ftp-dialog::backdrop { background: rgba(2, 4, 13, 0.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Dialogs */
+html:has(.ftp-dialog[open], .contact-dialog[open]) { overflow: hidden; }
+.ftp-dialog::backdrop,
+.contact-dialog::backdrop { background: rgba(2, 4, 13, 0.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
-.ftp-dialog {
+.ftp-dialog,
+.contact-dialog {
   width: min(620px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);
   margin: auto;
@@ -958,6 +961,29 @@ html:has(.ftp-dialog[open]) { overflow: hidden; }
 .ftp-details p { margin-top: 8px; }
 .ftp-details code { color: var(--cyan); font-family: var(--font-mono); font-size: 0.84em; overflow-wrap: anywhere; }
 
+/* Contact dialog */
+.contact-form { display: grid; gap: 14px; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contact-form label { display: grid; gap: 6px; color: var(--muted-strong); font-size: 0.8rem; font-weight: 500; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-deep);
+  color: var(--text);
+  font: 450 0.9rem/1.4 var(--font-display);
+}
+.contact-form textarea { min-height: 124px; resize: vertical; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.contact-status { min-height: 1.35em; color: var(--cyan); font-size: 0.82rem; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+:root[data-theme="light"] .contact-form input,
+:root[data-theme="light"] .contact-form textarea { background: var(--panel); }
+
 /* Reveal and motion */
 .reveal {
   transition: opacity 0.65s var(--ease-out), translate 0.65s var(--ease-out);
@@ -973,8 +999,8 @@ html:has(.ftp-dialog[open]) { overflow: hidden; }
 
 /* Responsive */
 @media (max-width: 1080px) {
-  .hero-inner { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); min-height: 410px; }
-  .hero-visual { min-height: 390px; }
+  .hero-inner { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); min-height: 370px; }
+  .hero-visual { min-height: 0; }
   .featured-grid { gap: 16px; }
   .featured-card { gap: 13px; padding: 20px 17px; }
   .featured-icon { width: 48px; height: 48px; }
@@ -1069,6 +1095,7 @@ html:has(.ftp-dialog[open]) { overflow: hidden; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 0; }
   .footer-waves { height: 92px; }
   .ftp-steps { padding-left: 26px; }
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-height: 520px) and (min-width: 881px) {
