@@ -6,14 +6,13 @@ Live deployment: **[https://mrmarquito.github.io/](https://mrmarquito.github.io/
 
 ---
 
-## Architecture & Visual Features
+## Architecture
 
-* **Systems & Infrastructure UI:** Engineered with a focused dark-mode developer theme utilizing custom CSS properties, balanced contrast ratios, and scannable typographic hierarchy (*Inter*, *JetBrains Mono*).
-* **Interactive FTP Demo:** A browser-only walkthrough of connecting to a sample server, choosing a file, and simulating a download. Optional protocol details explain `PASV` and how the client finds the file transfer port.
-* **Modular Codebase:** Decoupled architecture separating presentation logic, styling tokens, and interactive scripts across dedicated asset directories.
-* **Project filters:** Browse Systems & Networks, Security & AI, or Applications.
-* **Signal animation:** A silent, 12-second Manim loop beside the introduction. It pauses offscreen and starts with a still image when reduced motion or data saving is enabled.
-* **Zero Framework Overhead:** Implemented strictly in semantic HTML5, modern CSS3 (Flexbox & Grid), and native ES6+ JavaScript without external runtime dependencies.
+- **Neon Orbit theme:** Dark navy surfaces, violet-to-cyan accents, rounded panels, and a responsive two-column hero. A light theme is available through the header toggle.
+- **Self-hosted assets:** Space Grotesk and JetBrains Mono load from `assets/fonts/`; no third-party runtime resources are required.
+- **Canvas globe:** A lightweight 2D canvas renders the dotted sphere, orbit rings, and star field. It pauses offscreen and uses a static frame for reduced motion or data saving.
+- **Project index:** Eight projects with links, tech stacks, filters, and an interactive FTP demo. Featured cards link directly to Pacioli, EntropyShield, and StockFW.
+- **Static site:** GitHub Pages serves semantic HTML, one stylesheet, and two vanilla JavaScript files without a build step or backend.
 
 ---
 
