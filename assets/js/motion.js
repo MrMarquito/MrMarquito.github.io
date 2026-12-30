@@ -7,7 +7,6 @@
         const root = document.documentElement;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const hero = document.getElementById('about');
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
         let width = 1;
         let height = 1;
         let cx = 0;
@@ -16,6 +15,9 @@
         let rafId = 0;
         let currentTime = 0;
         let lastTime = 0;
+        let lastDraw = 0;
+        let lastTick = 0;
+        let looping = false;
         let inView = true;
         let pointerX = 0;
         let pointerY = 0;
@@ -214,57 +216,93 @@
             }
         }
 
-        function isStatic() {
-            return reduceMotion.matches || Boolean(navigator.connection && navigator.connection.saveData);
+        function prefersReducedMotion() {
+            return reduceMotion.matches;
+        }
+
+        function prefersLowPower() {
+            return Boolean(navigator.connection && navigator.connection.saveData);
+        }
+
+        function isCompactView() {
+            return window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 620;
         }
 
         function resize() {
             const rect = canvas.getBoundingClientRect();
             width = Math.max(280, Math.round(rect.width || 460));
             height = Math.max(250, Math.round(rect.height || 390));
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const ratio = Math.min(window.devicePixelRatio || 1, prefersLowPower() ? 1 : 1.75);
+            const pixelWidth = Math.round(width * ratio);
+            const pixelHeight = Math.round(height * ratio);
+            if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+                canvas.width = pixelWidth;
+                canvas.height = pixelHeight;
+            }
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
             cx = width * 0.52;
             cy = height * 0.5;
             radius = Math.min(width, height) * (width < 520 ? 0.4 : 0.5);
-            draw(isStatic() ? 0 : currentTime);
+            draw(currentTime);
             canvas.dataset.ready = 'true';
         }
 
         function frame(now) {
-            const delta = Math.min(0.05, (now - lastTime) / 1000 || 0);
+            if (!looping) return;
+            rafId = requestAnimationFrame(frame);
+            const delta = Math.min(0.1, (now - lastTime) / 1000 || 0);
             lastTime = now;
-            currentTime += delta;
-            pointerX += (targetX - pointerX) * 0.075;
-            pointerY += (targetY - pointerY) * 0.075;
+            currentTime += delta * (prefersReducedMotion() ? 0.25 : 1);
+            if (!prefersReducedMotion()) {
+                pointerX += (targetX - pointerX) * 0.075;
+                pointerY += (targetY - pointerY) * 0.075;
+            }
+            const minFrameMs = (prefersReducedMotion() || prefersLowPower() || isCompactView()) ? 32 : 0;
+            if (now - lastDraw < minFrameMs) return;
+            lastDraw = now;
+            lastTick = now;
             draw(currentTime);
+        }
+
+        function startLoop() {
+            if (looping) return;
+            looping = true;
+            lastTime = performance.now();
+            lastDraw = 0;
+            lastTick = lastTime;
             rafId = requestAnimationFrame(frame);
         }
 
+        function stopLoop() {
+            looping = false;
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+        }
+
         function updateMotionState() {
-            const shouldAnimate = !isStatic() && inView && !document.hidden;
-            canvas.dataset.motion = isStatic() ? 'static' : 'animated';
+            const shouldAnimate = inView && !document.hidden;
+            canvas.dataset.motion = prefersReducedMotion() ? 'reduced' : 'animated';
             canvas.dataset.active = String(shouldAnimate);
             if (shouldAnimate) {
-                if (!rafId) {
-                    lastTime = performance.now();
-                    rafId = requestAnimationFrame(frame);
-                }
+                startLoop();
             } else {
-                if (rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = 0;
-                }
-                draw(isStatic() ? 0 : currentTime);
+                stopLoop();
+                draw(currentTime);
             }
+        }
+
+        function resyncMotion() {
+            stopLoop();
+            updateMotionState();
         }
 
         function queueResize() {
             cancelAnimationFrame(resizeFrame);
             resizeFrame = requestAnimationFrame(() => {
                 resize();
-                updateMotionState();
+                if (!looping) draw(currentTime);
             });
         }
 
@@ -273,7 +311,7 @@
 
         if (hero) {
             hero.addEventListener('pointermove', event => {
-                if (reduceMotion.matches) return;
+                if (prefersReducedMotion()) return;
                 const rect = hero.getBoundingClientRect();
                 targetY = ((event.clientX - rect.left) / rect.width - 0.5) * 0.6;
                 targetX = ((event.clientY - rect.top) / rect.height - 0.5) * 0.32;
@@ -286,20 +324,37 @@
 
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(entries => {
-                inView = entries[0].isIntersecting;
+                const entry = entries[0];
+                inView = entry.isIntersecting || entry.intersectionRatio > 0;
                 updateMotionState();
             }, { threshold: 0.01 }).observe(canvas);
         }
 
-        document.addEventListener('visibilitychange', updateMotionState);
-        reduceMotion.addEventListener('change', updateMotionState);
-        navigator.connection?.addEventListener?.('change', updateMotionState);
+        document.addEventListener('visibilitychange', resyncMotion);
+        window.addEventListener('pageshow', resyncMotion);
+        window.addEventListener('focus', resyncMotion);
+        document.addEventListener('resume', resyncMotion);
+        document.addEventListener('freeze', stopLoop);
+        if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', resyncMotion);
+        else if (reduceMotion.addListener) reduceMotion.addListener(resyncMotion);
+        navigator.connection?.addEventListener?.('change', resyncMotion);
         window.addEventListener('resize', queueResize, { passive: true });
-        if ('ResizeObserver' in window) new ResizeObserver(queueResize).observe(canvas);
-        new MutationObserver(() => draw(isStatic() ? 0 : currentTime)).observe(root, {
+        window.addEventListener('orientationchange', queueResize, { passive: true });
+        const canvasHost = canvas.parentElement;
+        if ('ResizeObserver' in window && canvasHost) new ResizeObserver(queueResize).observe(canvasHost);
+        new MutationObserver(() => {
+            if (!looping) draw(currentTime);
+        }).observe(root, {
             attributes: true,
             attributeFilter: ['data-theme']
         });
+
+        // Mobile browsers can suspend a pending animation frame without firing
+        // visibilitychange. Restart the loop when the watchdog sees a stale frame.
+        window.setInterval(() => {
+            if (!looping || document.hidden || !inView) return;
+            if (performance.now() - lastTick > 1200) resyncMotion();
+        }, 1000);
     }
 
     /* Scroll reveals */
